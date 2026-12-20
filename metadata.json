@@ -1,0 +1,6 @@
+{
+  "name": "Madina Overseas Bill Generator",
+  "description": "A simple application to generate manpower payment receipts for Madina Overseas. Enter the number of workers to calculate the total cost for the payment voucher.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Madina Overseas Bill Generator</title>
+    <meta name="description" content="A simple application to generate manpower payment receipts for Madina Overseas. Enter the number of workers to calculate the total cost for the payment voucher." />
+    <meta property="og:title" content="Madina Overseas Bill Generator" />
+    <meta property="og:description" content="A simple application to generate manpower payment receipts for Madina Overseas. Enter the number of workers to calculate the total cost for the payment voucher." />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Siyam+Rupali&display=swap');
+      body {
+        font-family: 'Siyam Rupali', sans-serif;
+      }
+      
+      /* Web Preview Utilities */
+      .a5-paper {
+        width: 148mm;
+        height: 210mm;
+        background: white;
+        margin: auto;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      @media print {
+        /* Reset all elements to hidden by default for safety */
+        body * {
+          visibility: hidden !important;
+        }
+        
+        /* Show only the bill items and their containers */
+        #root, #root *, .print-preview-modal-overlay, .print-preview-modal-overlay *, .bill-preview-item, .bill-preview-item * {
+          visibility: visible !important;
+        }
+
+        /* Hide specific UI elements that should never be printed */
+        .print-preview-modal-body > div:first-child, 
+        .print:hidden,
+        button,
+        input,
+        select,
+        .main-app-container {
+          display: none !important;
+        }
+
+        /* Full screen the preview area for printing */
+        .print-preview-modal-overlay {
+          position: fixed !important;
+          top: 0 !important;
+          left: 0 !important;
+          width: 100% !important;
+          height: 100% !important;
+          background: white !important;
+          padding: 0 !important;
+          margin: 0 !important;
+          display: block !important;
+          z-index: 9999 !important;
+        }
+
+        .print-preview-modal-body {
+          width: 100% !important;
+          max-width: none !important;
+          height: auto !important;
+          box-shadow: none !important;
+          border: none !important;
+          margin: 0 !important;
+          padding: 0 !important;
+        }
+
+        #print-preview-content-area {
+          overflow: visible !important;
+          background: white !important;
+          padding: 0 !important;
+          margin: 0 !important;
+        }
+
+        .a5-page-container {
+          width: 100% !important;
+          margin: 0 !important;
+          padding: 0 !important;
+        }
+
+        /* Force A5 sizing on each bill item */
+        .bill-preview-item {
+          width: 148mm !important;
+          height: 210mm !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          border: none !important;
+          page-break-after: always !important;
+          display: block !important;
+        }
+
+        @page {
+          size: A5 portrait;
+          margin: 0;
+        }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-slate-100">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
